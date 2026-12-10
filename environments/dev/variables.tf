@@ -9,3 +9,11 @@ variable "compartment_id" {
 variable "region" {
   type = string
 }
+
+variable "instance_shape" {
+  type = string
+}
+
+variable "source_id" {
+  type = string
+}

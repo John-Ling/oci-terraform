@@ -2,9 +2,34 @@ module "platform" {
 	source = "../../modules"
 }
 
-resource "oci_identity_compartment" "compartment-dev" {
+resource "oci_identity_compartment" "compartment_dev" {
   compartment_id = var.tenancy_id
   description = "Staging environment for services"
   name = "compartment-dev"
 }
 
+data "oci_identity_availability_domains" "ads" {
+  compartment_id = var.tenancy_id
+}
+
+# resource "oci_core_instance" "ubuntu_instance" {
+#   availability_domain = data.oci_identity_availability_domains.ads.availability_domains[0].name
+#   compartment_id = var.compartment_id
+#   shape = var.instance_shape
+#   shape_config {
+#     ocpus = "1"
+#     memory_in_gbs = "8"
+#   }
+#
+#   source_details {
+#     source_id = var.source_id
+#     source_type = "image"
+#   }
+#
+#   display_name = "sg-dev-a"
+#   create_vnic_details {
+#     assign_public_ip = true 
+#     subnet_id = var.subnet_id
+#   }
+#
+# }
