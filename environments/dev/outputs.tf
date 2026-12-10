@@ -29,5 +29,9 @@ output "availability_domain" {
 }
 
 output "public_subnet_id" {
-    value = oci_core_subnet.public.id
+  value = oci_core_subnet.public.id
+}
+
+output "public_security_list" {
+  value = oci_core_security_list.public.id
 }

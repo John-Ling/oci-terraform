@@ -36,6 +36,6 @@ resource "oci_core_instance" "instance_a" {
   metadata = {
     ssh_authorized_keys = file(var.ssh_path)
   }
-
+  
   preserve_boot_volume = false
 }
