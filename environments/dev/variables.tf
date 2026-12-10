@@ -17,3 +17,7 @@ variable "instance_shape" {
 variable "source_id" {
   type = string
 }
+
+variable "ssh_path" {
+  type = string
+}
