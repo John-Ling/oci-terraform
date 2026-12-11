@@ -23,3 +23,15 @@ output "compartment-prod-name" {
 output "compartment-prod-ocid" {
 	value = oci_identity_compartment.compartment-prod.id
 }
+
+output "availability_domain" {
+  value = data.oci_identity_availability_domains.ads.availability_domains[0].name
+}
+
+output "public_subnet_id" {
+  value = oci_core_subnet.public.id
+}
+
+output "public_security_list" {
+  value = oci_core_security_list.public.id
+}
