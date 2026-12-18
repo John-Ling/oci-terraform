@@ -42,10 +42,25 @@ resource "oci_core_security_list" "public" {
     protocol = "6"
     description = "Allow inbound HTTPS"
     tcp_options {
+      min = 3000
+      max = 3000
+    }
+  }
+
+  ingress_security_rules {
+    stateless = false
+    source = "0.0.0.0/0"
+    source_type = "CIDR_BLOCK"
+    protocol = "6"
+    description = "Allow inbound HTTPS"
+    tcp_options {
       min = 443
       max = 443
     }
   }
+
+
+
 
   egress_security_rules {
     stateless = false

@@ -21,3 +21,15 @@ variable "source_id" {
 variable "ssh_path" {
   type = string
 }
+
+variable "user_ocid" {
+  type = string
+}
+
+variable "auth_key_path" {
+  type = string
+}
+
+variable "fingerprint" {
+  type = string
+}

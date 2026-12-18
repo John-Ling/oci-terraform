@@ -1,7 +1,3 @@
-module "platform" {
-	source = "../../modules"
-}
-
 resource "oci_identity_compartment" "compartment_dev" {
   compartment_id = var.tenancy_id
   description = "Staging environment for services"
